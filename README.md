@@ -49,6 +49,12 @@ npm run preview
 3. 프로젝트 루트는 저장소 루트, 빌드 명령은 `npm run build`, 출력 폴더는 `dist`로 지정합니다. Node.js 버전은 `.node-version`에서 지정합니다. 빌드 환경 변수에 Firebase 웹 설정값을 입력합니다. 선택 설정을 사용한다면 App Check 사이트 키도 입력합니다. 미리보기 브랜치에서 명단이 필요하면 별도 테스트 Firebase 프로젝트를 연결할 수 있습니다.
 4. 배포한 `pages.dev` 주소를 열어 음원을 재생하고 참여자를 추가합니다. 같은 URL을 다른 브라우저에서 열어 실시간 반영을 확인합니다. 이후 프로덕션 브랜치에 Push하면 새 음원 목록으로 자동 배포됩니다.
 
+## GitHub Pages 배포
+
+1. GitHub 저장소의 **Settings → Pages → Build and deployment → Source**에서 **GitHub Actions**를 선택합니다. [GitHub Pages 배포 소스 설정](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow)
+2. **Settings → Secrets and variables → Actions → Variables**에서 로컬 `.env`의 `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`를 같은 이름의 저장소 변수로 등록합니다. App Check를 쓰면 `VITE_FIREBASE_APPCHECK_SITE_KEY`도 등록하고 GitHub Pages 도메인을 App Check에 사용하는 reCAPTCHA 키에 추가합니다.
+3. `main`에 Push하면 [GitHub Actions 워크플로](./.github/workflows/deploy-pages.yml)가 `npm run build`를 실행하고 `dist`를 배포합니다. 이미 Push했다면 **Actions → Deploy to GitHub Pages → Run workflow**로 시작할 수 있습니다. **Actions**에서 배포 성공을 확인한 뒤 **Settings → Pages**에 표시된 주소를 엽니다.
+
 ## 음원과 곡 ID 관리
 
 - **추가** `public/music` 바로 아래에 배포 권한을 확보한 MP3를 넣고 Push합니다. 확장자 대소문자를 모두 처리하며, 곡명은 기본적으로 확장자를 뺀 파일명입니다. 현재 선정에 필요한 음원만 둡니다. 지난 공연 MR과 고음질 원본은 별도로 Google Drive에 보관합니다.

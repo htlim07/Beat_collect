@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /songs/{songId} {
+      function validRoster() {
+        let data = request.resource.data;
+        return songId.matches('[A-Za-z0-9][A-Za-z0-9_-]{0,127}')
+          && data.keys().hasAll(['participants'])
+          && data.keys().hasOnly(['participants', 'updatedAt'])
+          && data.participants is list
+          && data.participants.size() <= 100
+          && data.participants.toSet().size() == data.participants.size()
+          && (!('updatedAt' in data) || (data.updatedAt is timestamp && data.updatedAt == request.time));
+      }
+
+      allow get, list: if true;
+      allow create, update: if validRoster();
+      allow delete: if false;
+    }
+  }
+}

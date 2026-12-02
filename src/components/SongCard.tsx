@@ -1,6 +1,6 @@
-import { AudioLines, Clock3, LoaderCircle, Pause, Play, Plus, UsersRound, X } from 'lucide-react'
+import { AudioLines, Clock3, Download, LoaderCircle, Pause, Play, Plus, UsersRound, X } from 'lucide-react'
 import { useAudio } from '../contexts/AudioContext'
-import { formatTime } from '../lib/music'
+import { assetUrl, formatTime } from '../lib/music'
 import type { Song } from '../types/music'
 
 interface Props {
@@ -28,7 +28,12 @@ export function SongCard({ song, names, rosterLabel, editable, onAdd, onRemove }
           <h2 className="song-title">{song.title}</h2>
           {song.artist && <p className="song-artist">{song.artist}</p>}
         </div>
-        {current && <AudioLines className="current-icon" size={17} role="img" aria-label="현재 선택한 곡" />}
+        <div className="flex items-center gap-2">
+          {current && <AudioLines className="current-icon" size={17} role="img" aria-label="현재 선택한 곡" />}
+          <a className="song-download icon-button" href={assetUrl(song.path)} download={song.filename} aria-label={`${song.title} MP3 다운로드`} title="MP3 다운로드">
+            <Download size={19} aria-hidden="true" />
+          </a>
+        </div>
       </div>
       <div className="song-meta flex flex-wrap items-center gap-x-4 gap-y-1">
         <span className="flex items-center gap-1.5" aria-label={`전체 재생 시간 ${formatTime(durations[song.id] ?? song.duration)}`}><Clock3 size={14} aria-hidden="true" /> {formatTime(durations[song.id] ?? song.duration)}</span>
